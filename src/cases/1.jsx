@@ -1,5 +1,9 @@
 import { useState } from 'react';
 
+/**
+ * This counter works correctly, but the count that is logged to the console is not correct.
+ * Why is that, and how can we fix it?
+ */
 const Counter = () => {
   const [count, setCount] = useState(0);
   

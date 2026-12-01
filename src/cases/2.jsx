@@ -1,5 +1,10 @@
 import { useState } from 'react';
 
+/**
+ * This shopping list lets the user add items to it,
+ * but nothing is added when the 'Add Item' button is clicked.
+ * Why is that, and how can we fix it so that the items are added and displayed?
+ */
 const ShoppingList = () => {
   const [items, setItems] = useState(['apple', 'banana']);
   
