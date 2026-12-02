@@ -1,40 +1,26 @@
 import { useState } from 'react';
 
 /**
- * This shopping list lets the user add items to it,
- * but nothing is added when the 'Add Item' button is clicked.
- * Why is that, and how can we fix it so that the items are added and displayed?
+ * This counter works correctly, but the count that is logged to the console is not correct.
+ * Why is that, and how can we fix it?
+ * 
+ * Docs: https://react.dev/reference/react/useState
+ * Solution: https://react.dev/reference/react/useState#ive-updated-the-state-but-logging-gives-me-the-old-value
  */
-const ShoppingList = () => {
-  const [items, setItems] = useState(['apple', 'banana']);
+const Counter = () => {
+  const [count, setCount] = useState(0);
   
-  const handleAddItem = (item) => {
-    items.push(item);
-    setItems(items);
-  }
+  const increaseCount = () => {
+    setCount(count + 1);
+    console.log({ count });
+  };
 
   return (
     <div>
-      <ul>
-        {items.map((item, i) => 
-          <li key={i}>{item}</li>
-        )}
-      </ul>
-
-      <NewItemForm handleAddItem={handleAddItem} />
+      <p>Count: {count}</p>
+      <button onClick={increaseCount}>+</button>
     </div>
-  )
-}
+  );
+};
 
-const NewItemForm = ({ handleAddItem }) => {
-  const [item, setItem] = useState('');
-
-  return (
-    <div>
-      <input value={item} onChange={e => setItem(e.target.value)} />
-      <button onClick={() => handleAddItem(item)}>Add Item</button>
-    </div>
-  )
-}
-
-export default ShoppingList;
+export default Counter;

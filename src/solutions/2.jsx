@@ -1,42 +1,28 @@
 import { useState } from 'react';
 
-const ShoppingList = () => {
-  const [items, setItems] = useState(['apple', 'banana']);
+const Counter = () => {
+  const [count, setCount] = useState(0);
   
   /**
-   * React relies on the identity of the variable to see if it has changed.
-   * Even though we added an item to the list by calling .push(), it was still the same object.
-   * This led React to believe that nothing had changed.
+   * setCount schedules a rerender with the new count,
+   * however the console.log() statement runs before the rerender has happened.
+   * This means that the console is using the old value.
    * 
-   * The solution is to avoid mutating state. State should always be replaced so that React gets a fresh new object.
-   * We do this by destructuring the existing list, creating an entirely new list with the existing items and the new item.
+   * To fix this, store the new value in a variable.
+   * Remember to be careful when accessing state while waiting for a rerender.
    */
-  const handleAddItem = (item) => {
-    setItems([...items, item]);
+  const increaseCount = () => {
+    const nextCount = count + 1;
+    setCount(nextCount);
+    console.log({ nextCount });
   }
 
   return (
     <div>
-      <ul>
-        {items.map((item, i) => 
-          <li key={i}>{item}</li>
-        )}
-      </ul>
-
-      <NewItemForm handleAddItem={handleAddItem} />
+      <p>Count: {count}</p>
+      <button onClick={increaseCount}>+</button>
     </div>
   )
 }
 
-const NewItemForm = ({ handleAddItem }) => {
-  const [item, setItem] = useState('');
-
-  return (
-    <div>
-      <input value={item} onChange={e => setItem(e.target.value)} />
-      <button onClick={() => handleAddItem(item)}>Add Item</button>
-    </div>
-  )
-}
-
-export default ShoppingList;
+export default Counter;
