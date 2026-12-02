@@ -3,7 +3,7 @@
  * Why is that, and how can we fix it?
  */
 const Counter = () => {
-  const count = 0;
+  let count = 0;
   
   const increaseCount = () => {
     count++;

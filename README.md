@@ -5,7 +5,8 @@ This repository consists of a few cases to practice `useState` and `useEffect` i
 ## How to run the project
 
 Clone the repository and open it in your editor. Run the following in the terminal:
-```
+```shell
+vp install
 vpr dev
 ```
 Then open the URL shown in the terminal.
